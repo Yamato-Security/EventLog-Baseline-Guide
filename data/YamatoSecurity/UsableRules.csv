@@ -52,7 +52,7 @@ which is similar to cmd.exe /c, only it breaks the process tree and makes its pa
 "PowerShell Get-Clipboard Cmdlet Via CLI","medium","","process_creation","Detects usage of the 'Get-Clipboard' cmdlet via CLI","04aeef7e-daa9-3212-481e-808d0386c3a2"
 "Potential RDP Tunneling Via SSH","high","","process_creation","Execution of ssh.exe to perform data exfiltration and tunneling through RDP","04c281fd-ba4b-8255-087a-ace794d28c8e"
 "Potential File Download Via MS-AppInstaller Protocol Handler","medium","","process_creation","Detects usage of the ""ms-appinstaller"" protocol handler via command line to potentially download arbitrary files via AppInstaller.EXE
-The downloaded files are temporarly stored in "":\Users\%username%\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\AC\INetCache\<RANDOM-8-CHAR-DIRECTORY>""
+The downloaded files are temporarily stored in "":\Users\%username%\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\AC\INetCache\<RANDOM-8-CHAR-DIRECTORY>""
 ","04dd1706-97cc-c1bf-45db-6a9786736ab4"
 "Potential CVE-2022-29072 Exploitation Attempt","high","","process_creation","Detects potential exploitation attempts of CVE-2022-29072, a 7-Zip privilege escalation and command execution vulnerability.
 7-Zip version 21.07 and earlier on Windows allows privilege escalation (CVE-2022-29072) and command execution when a file with the .7z extension is dragged to the Help>Contents area. This is caused by misconfiguration of 7z.dll and a heap overflow.
@@ -222,7 +222,10 @@ An initial baseline is recommended before deployment.
 "Trickbot Malware Reconnaissance Activity","high","","process_creation","Detects potential reconnaissance activity used by Trickbot malware. Trickbot enumerates domain/network topology and executes certain commands automatically every few minutes.","10aa2f9c-45d9-5c31-ffa2-06fc745b7e33"
 "Potential Mpclient.DLL Sideloading Via Defender Binaries","high","","process_creation","Detects potential sideloading of ""mpclient.dll"" by Windows Defender processes (""MpCmdRun"" and ""NisSrv"") from their non-default directory.","11009f2c-2e92-f0a7-40e3-76f389110133"
 "Nslookup PowerShell Download Cradle","medium","","ps_classic_start","Detects a powershell download cradle using nslookup. This cradle uses nslookup to extract payloads from DNS records.","11151659-80c2-7657-d058-2a07c5662662"
-"CVE-2024-49113 Exploitation Attempt - LDAP Nightmare","high","application","","Detects exploitation attempt of CVE-2024-49113 known as LDAP Nightmare, based on ""Application Error"" log where the faulting application is ""lsass.exe"" and the faulting module is ""WLDAP32.dll"".
+"CVE-2024-49113 Exploitation Attempt - LDAP Nightmare","high","application","","Detects an Application Error (EventID 1000) where LSASS crashes in the Windows LDAP client module WLDAP32.dll.
+This is the crash telemetry produced by the public LDAP Nightmare proof-of-concept for CVE-2024-49113 (denial of service).
+CVE-2024-49112 is the related LDAP remote code execution issue on the same LDAP client path. The published exploit chain covers the denial of service only: code execution would run inside LSASS and leave no Windows log of its own.
+The cve.2024-49112 tag marks that shared path, not a coverage claim: this rule detects the CVE-2024-49113 denial of service only.
 ","1117f6c7-1c68-9c6e-c3e8-191e9d687387"
 "Run PowerShell Script from Redirected Input Stream","high","","process_creation","Detects PowerShell script execution via input stream redirect","112d0b77-1699-f5e9-45f6-7e80e17de0a0"
 "Powershell File and Directory Discovery","low","","ps_script","Adversaries may enumerate files and directories or may search in specific locations of a host or network share for certain information within a file system.
@@ -970,7 +973,7 @@ The Directory Service Restore Mode (DSRM) account is a local administrator accou
 Attackers may change the password in order to obtain persistence.
 ","4592ea29-1b0e-0cc3-7735-b7f264c0a5b8"
 "Potential SNAKE Malware Installation CLI Arguments Indicator","high","","process_creation","Detects a specific command line arguments sequence seen used by SNAKE malware during its installation as described by CISA in their report","4597ab1c-27ca-a1fa-2aec-793a9478be04"
-"PUA - Nmap/Zenmap Execution","medium","","process_creation","Detects usage of namp/zenmap. Adversaries may attempt to get a listing of services running on remote hosts, including those that may be vulnerable to remote software exploitation","45b0c0bb-7d7a-7e71-e757-cdd2508c0105"
+"PUA - Nmap/Zenmap Execution","medium","","process_creation","Detects usage of nmap/zenmap. Adversaries may attempt to get a listing of services running on remote hosts, including those that may be vulnerable to remote software exploitation","45b0c0bb-7d7a-7e71-e757-cdd2508c0105"
 "Suspicious XOR Encoded PowerShell Command","medium","","process_creation","Detects presence of a potentially xor encoded powershell command","45f32609-3f8a-58cd-cf4b-13e480be32b3"
 "HackTool - HollowReaper Execution","high","","process_creation","Detects usage of HollowReaper, a process hollowing shellcode launcher used for stealth payload execution through process hollowing.
 It replaces the memory of a legitimate process with custom shellcode, allowing the attacker to execute payloads under the guise of trusted binaries.
@@ -2058,7 +2061,7 @@ Threat actors may search for these tokens to steal them for lateral movement or 
 "SafeBoot Registry Key Deleted Via Reg.EXE","high","","process_creation","Detects execution of ""reg.exe"" commands with the ""delete"" flag on safe boot registry keys. Often used by attacker to prevent safeboot execution of security products","9069f74a-131e-643b-86fc-0f23d29805d7"
 "Certificate Exported Via PowerShell","medium","","process_creation","Detects calls to cmdlets that are used to export certificates from the local certificate store. Threat actors were seen abusing this to steal private keys from compromised machines.","909ad08b-a33e-57b8-8a0e-98a42a566b03"
 "Suspicious Obfuscated PowerShell Code","high","","process_creation","Detects suspicious UTF16 and base64 encoded and often obfuscated PowerShell code often used in command lines","90b43135-d789-00ee-977c-ed235554c372"
-"Security Tools Keyword Lookup Via Findstr.EXE","medium","","process_creation","Detects execution of ""findstr"" to search for common names of security tools. Attackers often pipe the results of recon commands such as ""tasklist"" or ""whoami"" to ""findstr"" in order to filter out the results.
+"Security Tools Keyword Lookup Via Findstr.EXE","medium","","process_creation","Detects execution of ""findstr"" or ""find"" to search for common names of security tools. Attackers often pipe the results of recon commands such as ""tasklist"" or ""whoami"" to ""findstr"" in order to filter out the results.
 This detection focuses on the keywords that the attacker might use as a filter.
 ","90bfcc44-6d97-c258-a28e-a17300913661"
 "Potential Remote WMI ActiveScriptEventConsumers Activity","medium","security","","Detect potential adversaries leveraging WMI ActiveScriptEventConsumers remotely to move laterally in a network.
@@ -2135,7 +2138,6 @@ This may indicate an attempt to leverage a Kerberos relay attack variant that ca
 "Raccine Uninstall","high","","process_creation","Detects commands that indicate a Raccine removal from an end system. Raccine is a free ransomware protection tool.","974ebcbe-549c-386f-ffce-c5c6e2fbe2d8"
 "Powershell Create Scheduled Task","medium","","ps_script","Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code","977cdcc1-6d3a-a221-a03f-d794230e01ae"
 "Kerberos Manipulation","high","security","","Detects failed Kerberos TGT issue operation. This can be a sign of manipulations of TGT messages by an attacker.","978525c2-97aa-f0e4-8c11-3cf81ea3379b"
-"Service Installed By Unusual Client - System","high","system","","Detects a service installed by a client which has PID 0 or whose parent has PID 0","97b97d4d-e03c-ace5-3215-fa2f51ec5fd5"
 "New Service Creation Using PowerShell","low","","process_creation","Detects the creation of a new service using powershell.","97bbdb27-032d-af8b-7a1a-2e826f3f9b02"
 "Remote Utilities Host Service Install","medium","system","","Detects Remote Utilities Host service installation on the target system.","97bd461f-b35e-a243-c697-06cc0539d7e3"
 "Certificate Services Outbound SMB or LDAP Connection","high","","network_connection","Detects the Windows Certificate Services process (certsrv.exe) initiating an outbound
@@ -2307,7 +2309,7 @@ Adversaries may query the Registry looking for credentials and passwords that ha
 "Userdomain Variable Enumeration","low","","process_creation","Detects suspicious enumeration of the domain the user is associated with.","a0611cee-4fe8-b36f-b9a7-8c31f5d9977b"
 "Greedy File Deletion Using Del","medium","","process_creation","Detects execution of the ""del"" builtin command to remove files using greedy/wildcard expression. This is often used by malware to delete content of folders that perhaps contains the initial malware infection or to delete evidence.","a0d3fa7f-7155-4aef-0428-ccfae2e54d9f"
 "Stop Windows Service Via Net.EXE","low","","process_creation","Detects the stopping of a Windows service via the ""net"" utility.","a0d8ce28-b409-13a0-c884-65166e1aa672"
-"RegAsm.EXE Initiating Network Connection To Public IP","medium","","network_connection","Detects ""RegAsm.exe"" initiating a network connection to public IP adresses","a0e133b9-f055-5011-01e6-75ed480ad2da"
+"RegAsm.EXE Initiating Network Connection To Public IP","medium","","network_connection","Detects ""RegAsm.exe"" initiating a network connection to public IP addresses","a0e133b9-f055-5011-01e6-75ed480ad2da"
 "HackTool - Evil-WinRm Execution - PowerShell Module","high","","ps_module","Detects the execution of Evil-WinRM via PowerShell Module logs by leveraging the hardcoded strings inside the utility.
 ","a0ecd6f3-309d-3ad0-2231-421f98a89f32"
 "Potential Executable Run Itself As Sacrificial Process","low","","process_creation","Detects when an executable launches an identical instance of itself, a behavior often used to create a suspended “sacrificial” process for code injection or evasion.
@@ -2789,6 +2791,13 @@ Adversaries can drop their own renamed DLL and execute it via DeviceEnroller.exe
 "AWL Bypass with Winrm.vbs and Malicious WsmPty.xsl/WsmTxt.xsl","medium","","process_creation","Detects execution of attacker-controlled WsmPty.xsl or WsmTxt.xsl via winrm.vbs and copied cscript.exe (can be renamed)","bedacc2c-35b3-fa81-61dc-a81f0369247e"
 "ImagingDevices Unusual Parent/Child Processes","high","","process_creation","Detects unusual parent or children of the ImagingDevices.exe (Windows Contacts) process as seen being used with Bumblebee activity","bee3c5b9-5fce-49e8-2301-d000d81eba6e"
 "New Firewall Rule Added In Windows Firewall Exception List For Potential Suspicious Application","high","firewall-as","","Detects the addition of a new rule to the Windows Firewall exception list for an application located in a potentially suspicious location.","bf17c34a-7b9d-65a8-a143-afa9c13e1fe4"
+"Certificate-Based Kerberos TGT Requested","informational","security","","Records a successful Security 4768 TGT request with PKINIT type 16 and a populated certificate thumbprint.
+The rule excludes the listed loopback addresses.
+Smart-card sign-ins and Windows Hello for Business certificate trust can produce the same event.
+Investigate unexpected certificates, accounts or source hosts.
+Where CA issuance auditing is available, look up the certificate serial on the issuing CA and use its Request ID to correlate events 4886 and 4887.
+Offline forgery and Shadow Credentials can produce this authentication without a corresponding CA issuance record.
+","bf1f5d78-f393-42ae-9fb2-ab942461f98a"
 "Important Windows Service Terminated With Error","high","system","","Detects important or interesting Windows services that got terminated for whatever reason","bf2272c8-bc92-d925-4fb6-aeb1fe9283aa"
 "Suspicious Response File Execution Via Odbcconf.EXE","high","","process_creation","Detects execution of ""odbcconf"" with the ""-f"" flag in order to load a response file with a non-"".rsp"" extension.","bf24bd95-9545-2701-9d44-5f8a6769a3bb"
 "DeviceCredentialDeployment Execution","medium","","process_creation","Detects the execution of DeviceCredentialDeployment to hide a process from view.
@@ -2962,7 +2971,7 @@ Similar to DISM.exe, this cmdlet is used to enumerate, install, uninstall, confi
 "Suspicious New Service Creation","high","","process_creation","Detects creation of a new service via ""sc"" command or the powershell ""new-service"" cmdlet with suspicious binary paths","ccbdac70-917f-7393-ee60-cc1586b03137"
 "Potential CVE-2021-26857 Exploitation Attempt","high","","process_creation","Detects possible successful exploitation for vulnerability described in CVE-2021-26857 by looking for | abnormal subprocesses spawning by Exchange Server's Unified Messaging service","ccdd2798-8320-c919-4e0d-210c344a3f2e"
 "PetitPotam Suspicious Kerberos TGT Request","high","security","","Detect suspicious Kerberos TGT requests.
-Once an attacer obtains a computer certificate by abusing Active Directory Certificate Services in combination with PetitPotam, the next step would be to leverage the certificate for malicious purposes.
+Once an attacker obtains a computer certificate by abusing Active Directory Certificate Services in combination with PetitPotam, the next step would be to leverage the certificate for malicious purposes.
 One way of doing this is to request a Kerberos Ticket Granting Ticket using a tool like Rubeus.
 This request will generate a 4768 event with some unusual fields depending on the environment.
 This analytic will require tuning, we recommend filtering Account_Name to the Domain Controller computer accounts.
@@ -3233,7 +3242,7 @@ Threat Actors may use this technique to evade detection by security solutions th
 "AspNetCompiler Execution","medium","","process_creation","Detects execution of ""aspnet_compiler.exe"" which can be abused to compile and execute C# code.","e20075e6-6784-9276-2205-4f452684a4cc"
 "Dynamic .NET Compilation Via Csc.EXE","medium","","process_creation","Detects execution of ""csc.exe"" to compile .NET code. Attackers often leverage this to compile code on the fly and use it in other stages.","e20cb030-7e44-e3e0-0314-4f07eae201d0"
 "DNS Tunnel Technique from MuddyWater","critical","","process_creation","Detecting DNS tunnel activity for Muddywater actor","e22efaa2-ec7f-d290-fe53-4f72f4035c27"
-"Potential Dridex Activity","critical","","process_creation","Detects potential Dridex acitvity via specific process patterns","e23a9ec2-a8a3-badf-e230-fcbe8cf7f86e"
+"Potential Dridex Activity","critical","","process_creation","Detects potential Dridex activity via specific process patterns","e23a9ec2-a8a3-badf-e230-fcbe8cf7f86e"
 "Windows Defender Firewall Has Been Reset To Its Default Configuration","low","firewall-as","","Detects activity when Windows Defender Firewall has been reset to its default configuration","e2592615-38d5-5099-c59f-83ab34a11d9a"
 "Meterpreter or Cobalt Strike Getsystem Service Installation - Security","high","security","","Detects the use of getsystem Meterpreter/Cobalt Strike command by detecting a specific service installation","e2755f38-e817-94c0-afef-acff29676b43"
 "Suspicious PowerShell Invocations - Generic - PowerShell Module","high","","ps_module","Detects suspicious PowerShell invocation command parameters","e27c3517-69ca-c8c3-fc57-c4baba10867f"
@@ -3277,7 +3286,7 @@ These include FIDO2 and NGC key auditing, offline ntds.dit file manipulation, pa
 SharpDPAPI is a C# port of some DPAPI functionality from the Mimikatz project.
 ","e653c5ce-5d53-8f18-097d-affbeeb0425a"
 "New Virtual Smart Card Created Via TpmVscMgr.EXE","medium","","process_creation","Detects execution of ""Tpmvscmgr.exe"" to create a new virtual smart card.","e669c0f5-387a-753e-708c-1ab656e547cf"
-"Phishing Pattern ISO in Archive","high","","process_creation","Detects cases in which an ISO files is opend within an archiver like 7Zip or Winrar, which is a sign of phishing as threat actors put small ISO files in archives as email attachments to bypass certain filters and protective measures (mark of web)","e690ad80-ba5d-6c78-f689-97c9bdad6517"
+"Phishing Pattern ISO in Archive","high","","process_creation","Detects cases in which an ISO files is opened within an archiver like 7Zip or Winrar, which is a sign of phishing as threat actors put small ISO files in archives as email attachments to bypass certain filters and protective measures (mark of web)","e690ad80-ba5d-6c78-f689-97c9bdad6517"
 "Bypass UAC via CMSTP","high","","process_creation","Detect commandline usage of Microsoft Connection Manager Profile Installer (cmstp.exe) to install specially formatted local .INF files","e6b6d67d-434b-039b-029d-55391089a033"
 "Windows Defender Real-time Protection Disabled","high","windefend","","Detects disabling of Windows Defender Real-time Protection. As this event doesn't contain a lot of information on who initiated this action you might want to reduce it to a ""medium"" level if this occurs too many times in your environment
 ","e6c2628d-e4dc-0b32-e087-1c205385af72"
@@ -3588,7 +3597,7 @@ configuration files containing passwords for a system or service, or source code
 "Remote Access Tool - ScreenConnect Remote Command Execution","low","","process_creation","Detects the execution of a system command via the ScreenConnect RMM service.","fa02ff62-1ebd-d56a-ffa0-8accc97eeec4"
 "Outbound Network Connection Initiated By Microsoft Dialer","high","","network_connection","Detects outbound network connection initiated by Microsoft Dialer.
 The Microsoft Dialer, also known as Phone Dialer, is a built-in utility application included in various versions of the Microsoft Windows operating system. Its primary function is to provide users with a graphical interface for managing phone calls via a modem or a phone line connected to the computer.
-This is an outdated process in the current conext of it's usage and is a common target for info stealers for process injection, and is used to make C2 connections, common example is ""Rhadamanthys""
+This is an outdated process in the current context of it's usage and is a common target for info stealers for process injection, and is used to make C2 connections, common example is ""Rhadamanthys""
 ","fa5330d2-19f1-4167-52a0-fb622b6425f8"
 "Execution via stordiag.exe","high","","process_creation","Detects the use of stordiag.exe to execute schtasks.exe systeminfo.exe and fltmc.exe","fa60721b-3812-856b-d15f-7c528214d125"
 "Suspicious Child Process Of Manage Engine ServiceDesk","high","","process_creation","Detects suspicious child processes of the ""Manage Engine ServiceDesk Plus"" Java web service","fa8c67ae-ace2-9a11-43d7-c5b5954ce489"

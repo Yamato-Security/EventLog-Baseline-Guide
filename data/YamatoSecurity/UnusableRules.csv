@@ -219,7 +219,7 @@ IMEs are essential for languages that have more characters than can be represent
 RestrictedAdmin mode prevents the transmission of reusable credentials to the remote system to which you connect using Remote Desktop.
 This prevents your credentials from being harvested during the initial connection process if the remote server has been compromise
 ","5b59bbe4-226f-1215-bff7-8c5a79430936"
-"AppX Located in Known Staging Directory Added to Deployment Pipeline","high","appxdeployment-server","","Detects an appx package that was added to the pipeline of the ""to be processed"" packages that is located in a known folder often used as a staging directory.
+"AppX Located in Known Staging Directory Added to Deployment Pipeline","medium","appxdeployment-server","","Detects an appx package that was added to the pipeline of the ""to be processed"" packages that is located in a known folder often used as a staging directory.
 ","5bb0ef8b-3b9d-8a3c-30c2-0a787e54184a"
 "Atbroker Registry Change","medium","","registry_event","Detects creation/modification of Assistive Technology applications and persistence with usage of 'at'","5c5490c6-68eb-786c-e6b0-12374dce833f"
 "Lolbas OneDriveStandaloneUpdater.exe Proxy Download","high","","registry_set","Detects setting a custom URL for OneDriveStandaloneUpdater.exe to download a file from the Internet without executing any
@@ -470,7 +470,7 @@ Note that this change will require a reboot to take effect, and this rule only d
 "ETW Logging Disabled In .NET Processes - Sysmon Registry","high","","registry_set","Potential adversaries stopping ETW providers recording loaded .NET assemblies.","b845b5d0-c25c-d832-f891-58b8224599ee"
 "Autorun Keys Modification","medium","","registry_event","Detects modification of autostart extensibility point (ASEP) in registry.","b8939982-1774-1f45-f838-7bf9ac9be3c2"
 "Microsoft Office Protected View Disabled","high","","registry_set","Detects changes to Microsoft Office protected view registry keys with which the attacker disables this feature.","b8f4d6cb-7db9-474a-2da3-8465b2f9b699"
-"Bypass UAC Using SilentCleanup Task","high","","registry_set","Detects the setting of the environement variable ""windir"" to a non default value.
+"Bypass UAC Using SilentCleanup Task","high","","registry_set","Detects the setting of the environment variable ""windir"" to a non default value.
 Attackers often abuse this variable in order to trigger a UAC bypass via the ""SilentCleanup"" task.
 The SilentCleanup task located in %windir%\system32\cleanmgr.exe is an auto-elevated task that can be abused to elevate any file with administrator privileges without prompting UAC.
 ","b9c795cf-be1f-5020-c75e-f51c56483739"
