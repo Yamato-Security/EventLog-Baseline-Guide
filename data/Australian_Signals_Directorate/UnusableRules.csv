@@ -138,7 +138,7 @@ Disk wipers like bcwipe will also generate this.
 More legitimate filepaths may have to be added to the filter.
 This is marked as a medium alert as there is a high possibility for false positives.
 ","5b6e58ee-c231-4a54-9eee-af2577802e08"
-"AppX Located in Known Staging Directory Added to Deployment Pipeline","high","appxdeployment-server","","Detects an appx package that was added to the pipeline of the ""to be processed"" packages that is located in a known folder often used as a staging directory.
+"AppX Located in Known Staging Directory Added to Deployment Pipeline","medium","appxdeployment-server","","Detects an appx package that was added to the pipeline of the ""to be processed"" packages that is located in a known folder often used as a staging directory.
 ","5bb0ef8b-3b9d-8a3c-30c2-0a787e54184a"
 "DC Machine Account TGT Request from Non-DC Source IP","high","security","","Detects a Kerberos TGT request (Event 4768) for a known Domain Controller machine account
 originating from an IP address that is not a known Domain Controller. DC machine accounts
@@ -264,7 +264,7 @@ So, it's a good idea to look out for accounts that are not typically responsible
 Often times malicious powershell scripts download additional payloads or communicate back to command and control channels via uncommon ports or IPs.
 Use this rule as a basis for hunting for anomalies.
 ","9e00ae65-e5aa-2c89-c7a1-7b6ee0e194f5"
-"RegAsm.EXE Initiating Network Connection To Public IP","medium","","network_connection","Detects ""RegAsm.exe"" initiating a network connection to public IP adresses","a0e133b9-f055-5011-01e6-75ed480ad2da"
+"RegAsm.EXE Initiating Network Connection To Public IP","medium","","network_connection","Detects ""RegAsm.exe"" initiating a network connection to public IP addresses","a0e133b9-f055-5011-01e6-75ed480ad2da"
 "Network Connection Initiated From Users\Public Folder","medium","","network_connection","Detects a network connection initiated from a process located in the ""C:\Users\Public"" folder.
 Attacker are known to drop their malicious payloads and malware in this directory as its writable by everyone.
 Use this rule to hunt for potential suspicious or uncommon activity in your environement.
@@ -312,6 +312,13 @@ Attackers can abuse the utility in order to download malware or additional paylo
 "Startup/Logon Script Added to Group Policy Object","medium","security","","Detects the modification of Group Policy Objects (GPO) to add a startup/logon script to users or computer objects.
 ","bc613d09-5a80-cad3-6f65-c5020f960511"
 "Possible PetitPotam Coerce Authentication Attempt","high","security","","Detect PetitPotam coerced authentication activity.","bcc12e55-1578-5174-2a47-98a6211a1c6c"
+"Certificate-Based Kerberos TGT Requested","informational","security","","Records a successful Security 4768 TGT request with PKINIT type 16 and a populated certificate thumbprint.
+The rule excludes the listed loopback addresses.
+Smart-card sign-ins and Windows Hello for Business certificate trust can produce the same event.
+Investigate unexpected certificates, accounts or source hosts.
+Where CA issuance auditing is available, look up the certificate serial on the issuing CA and use its Request ID to correlate events 4886 and 4887.
+Offline forgery and Shadow Credentials can produce this authentication without a corresponding CA issuance record.
+","bf1f5d78-f393-42ae-9fb2-ab942461f98a"
 "Deployment Of The AppX Package Was Blocked By The Policy","medium","appxdeployment-server","","Detects an appx package deployment that was blocked by the local computer policy.
 The following events indicate that an AppX package deployment was blocked by a policy:
 - Event ID 441: The package deployment operation is blocked by the ""Allow deployment operations in special profiles"" policy
@@ -335,7 +342,7 @@ Hypothesis: An attacker is attempting to identify machine accounts with weak pas
 "Python Initiated Connection","medium","","network_connection","Detects a Python process initiating a network connection. While this often relates to package installation, it can also indicate a potential malicious script communicating with a C&C server.","cb64ddfa-8325-dc30-db3f-e546a9b1eba5"
 "Remote PowerShell Sessions Network Connections (WinRM)","high","security","","Detects basic PowerShell Remoting (WinRM) by monitoring for network inbound connections to ports 5985 OR 5986","cc1d9970-7c17-d738-f5cb-8fb12f02d0fd"
 "PetitPotam Suspicious Kerberos TGT Request","high","security","","Detect suspicious Kerberos TGT requests.
-Once an attacer obtains a computer certificate by abusing Active Directory Certificate Services in combination with PetitPotam, the next step would be to leverage the certificate for malicious purposes.
+Once an attacker obtains a computer certificate by abusing Active Directory Certificate Services in combination with PetitPotam, the next step would be to leverage the certificate for malicious purposes.
 One way of doing this is to request a Kerberos Ticket Granting Ticket using a tool like Rubeus.
 This request will generate a 4768 event with some unusual fields depending on the environment.
 This analytic will require tuning, we recommend filtering Account_Name to the Domain Controller computer accounts.
@@ -434,7 +441,7 @@ Attackers have started to place malware instead .iso files now that office docum
 ","f9915ff9-17ce-4524-9851-cc4bdd9bb35e"
 "Outbound Network Connection Initiated By Microsoft Dialer","high","","network_connection","Detects outbound network connection initiated by Microsoft Dialer.
 The Microsoft Dialer, also known as Phone Dialer, is a built-in utility application included in various versions of the Microsoft Windows operating system. Its primary function is to provide users with a graphical interface for managing phone calls via a modem or a phone line connected to the computer.
-This is an outdated process in the current conext of it's usage and is a common target for info stealers for process injection, and is used to make C2 connections, common example is ""Rhadamanthys""
+This is an outdated process in the current context of it's usage and is a common target for info stealers for process injection, and is used to make C2 connections, common example is ""Rhadamanthys""
 ","fa5330d2-19f1-4167-52a0-fb622b6425f8"
 "Invoke-Obfuscation VAR+ Launcher - Security","high","security","","Detects Obfuscated use of Environment Variables to execute PowerShell","fbc9679a-a1f8-33c7-5a85-c6e7a3c2363f"
 "Potential AD User Enumeration From Non-Machine Account","medium","security","","Detects read access to a domain user from a non-machine account","fe814c5a-505f-a313-7d8c-030187c24e8e"
