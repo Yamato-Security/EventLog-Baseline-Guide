@@ -466,7 +466,7 @@ Disk wipers like bcwipe will also generate this.
 More legitimate filepaths may have to be added to the filter.
 This is marked as a medium alert as there is a high possibility for false positives.
 ","5b6e58ee-c231-4a54-9eee-af2577802e08"
-"AppX Located in Known Staging Directory Added to Deployment Pipeline","high","appxdeployment-server","","Detects an appx package that was added to the pipeline of the ""to be processed"" packages that is located in a known folder often used as a staging directory.
+"AppX Located in Known Staging Directory Added to Deployment Pipeline","medium","appxdeployment-server","","Detects an appx package that was added to the pipeline of the ""to be processed"" packages that is located in a known folder often used as a staging directory.
 ","5bb0ef8b-3b9d-8a3c-30c2-0a787e54184a"
 "DC Machine Account TGT Request from Non-DC Source IP","high","security","","Detects a Kerberos TGT request (Event 4768) for a known Domain Controller machine account
 originating from an IP address that is not a known Domain Controller. DC machine accounts
@@ -840,7 +840,7 @@ By simplify specifying an arbitrary value (e.g. fake output location or junk dat
 ","9f6b7775-4d86-0f98-45b5-2cfac0e410e7"
 "Add Debugger Entry To Hangs Key For Persistence","high","","registry_set","Detects when an attacker adds a new ""Debugger"" value to the ""Hangs"" key in order to achieve persistence which will get invoked when an application crashes","9f96ee4d-d1e8-d5d0-e2d8-8fce145b8006"
 "Sysinternals SDelete Registry Keys","medium","","registry_add","A General detection to trigger for the creation or modification of .*\Software\Sysinternals\SDelete registry keys. Indicators of the use of Sysinternals SDelete tool.","a08aa16a-ae4f-9e1e-7a2d-3ad02f750ff0"
-"RegAsm.EXE Initiating Network Connection To Public IP","medium","","network_connection","Detects ""RegAsm.exe"" initiating a network connection to public IP adresses","a0e133b9-f055-5011-01e6-75ed480ad2da"
+"RegAsm.EXE Initiating Network Connection To Public IP","medium","","network_connection","Detects ""RegAsm.exe"" initiating a network connection to public IP addresses","a0e133b9-f055-5011-01e6-75ed480ad2da"
 "HackTool - Evil-WinRm Execution - PowerShell Module","high","","ps_module","Detects the execution of Evil-WinRM via PowerShell Module logs by leveraging the hardcoded strings inside the utility.
 ","a0ecd6f3-309d-3ad0-2231-421f98a89f32"
 "Network Connection Initiated From Users\Public Folder","medium","","network_connection","Detects a network connection initiated from a process located in the ""C:\Users\Public"" folder.
@@ -1004,7 +1004,7 @@ Note that this change will require a reboot to take effect, and this rule only d
 "DMSA Link Attributes Modified","low","","ps_script","Detects modification of dMSA link attributes (msDS-ManagedAccountPrecededByLink) via PowerShell scripts.
 This command line pattern could be an indicator an attempt to exploit the BadSuccessor privilege escalation vulnerability in Windows Server 2025.
 ","b9379854-8052-302f-b6c2-62a9b5250135"
-"Bypass UAC Using SilentCleanup Task","high","","registry_set","Detects the setting of the environement variable ""windir"" to a non default value.
+"Bypass UAC Using SilentCleanup Task","high","","registry_set","Detects the setting of the environment variable ""windir"" to a non default value.
 Attackers often abuse this variable in order to trigger a UAC bypass via the ""SilentCleanup"" task.
 The SilentCleanup task located in %windir%\system32\cleanmgr.exe is an auto-elevated task that can be abused to elevate any file with administrator privileges without prompting UAC.
 ","b9c795cf-be1f-5020-c75e-f51c56483739"
@@ -1032,6 +1032,13 @@ Attackers can abuse the utility in order to download malware or additional paylo
 "New Application in AppCompat","informational","","registry_set","A General detection for a new application in AppCompat. This indicates an application executing for the first time on an endpoint.","bc9f1068-0677-5580-301a-add396842846"
 "Possible PetitPotam Coerce Authentication Attempt","high","security","","Detect PetitPotam coerced authentication activity.","bcc12e55-1578-5174-2a47-98a6211a1c6c"
 "PUA - Sysinternals Tools Execution - Registry","medium","","registry_set","Detects the execution of some potentially unwanted tools such as PsExec, Procdump, etc. (part of the Sysinternals suite) via the creation of the ""accepteula"" registry key.","bd0a6eeb-f8ff-5924-93f2-e201f47241e9"
+"Certificate-Based Kerberos TGT Requested","informational","security","","Records a successful Security 4768 TGT request with PKINIT type 16 and a populated certificate thumbprint.
+The rule excludes the listed loopback addresses.
+Smart-card sign-ins and Windows Hello for Business certificate trust can produce the same event.
+Investigate unexpected certificates, accounts or source hosts.
+Where CA issuance auditing is available, look up the certificate serial on the issuing CA and use its Request ID to correlate events 4886 and 4887.
+Offline forgery and Shadow Credentials can produce this authentication without a corresponding CA issuance record.
+","bf1f5d78-f393-42ae-9fb2-ab942461f98a"
 "Windows Screen Capture with CopyFromScreen","medium","","ps_script","Adversaries may attempt to take screen captures of the desktop to gather information over the course of an operation.
 Screen capturing functionality may be included as a feature of a remote access tool used in post-compromise operations
 ","bf9ed747-37f2-803e-2a51-91d56622d6ba"
@@ -1105,7 +1112,7 @@ Similar to DISM.exe, this cmdlet is used to enumerate, install, uninstall, confi
 "Remote PowerShell Sessions Network Connections (WinRM)","high","security","","Detects basic PowerShell Remoting (WinRM) by monitoring for network inbound connections to ports 5985 OR 5986","cc1d9970-7c17-d738-f5cb-8fb12f02d0fd"
 "PowerView PowerShell Cmdlets - ScriptBlock","high","","ps_script","Detects Cmdlet names from PowerView of the PowerSploit exploitation framework.","cc813de1-cf1f-dd91-bcfb-3821610d9dfc"
 "PetitPotam Suspicious Kerberos TGT Request","high","security","","Detect suspicious Kerberos TGT requests.
-Once an attacer obtains a computer certificate by abusing Active Directory Certificate Services in combination with PetitPotam, the next step would be to leverage the certificate for malicious purposes.
+Once an attacker obtains a computer certificate by abusing Active Directory Certificate Services in combination with PetitPotam, the next step would be to leverage the certificate for malicious purposes.
 One way of doing this is to request a Kerberos Ticket Granting Ticket using a tool like Rubeus.
 This request will generate a 4768 event with some unusual fields depending on the environment.
 This analytic will require tuning, we recommend filtering Account_Name to the Domain Controller computer accounts.
@@ -1368,7 +1375,7 @@ Attackers have started to place malware instead .iso files now that office docum
 "Kapeka Backdoor Scheduled Task Creation","high","security","","Detects Kapeka backdoor scheduled task creation based on attributes such as paths, commands line flags, etc.","fa0084fc-2105-cdc9-c7c1-1752bbb2e4d2"
 "Outbound Network Connection Initiated By Microsoft Dialer","high","","network_connection","Detects outbound network connection initiated by Microsoft Dialer.
 The Microsoft Dialer, also known as Phone Dialer, is a built-in utility application included in various versions of the Microsoft Windows operating system. Its primary function is to provide users with a graphical interface for managing phone calls via a modem or a phone line connected to the computer.
-This is an outdated process in the current conext of it's usage and is a common target for info stealers for process injection, and is used to make C2 connections, common example is ""Rhadamanthys""
+This is an outdated process in the current context of it's usage and is a common target for info stealers for process injection, and is used to make C2 connections, common example is ""Rhadamanthys""
 ","fa5330d2-19f1-4167-52a0-fb622b6425f8"
 "Potential Attachment Manager Settings Attachments Tamper","high","","registry_set","Detects tampering with attachment manager settings policies attachments (See reference for more information)","fbab75d9-3bd2-3705-4511-3e0cf5a10fe4"
 "Potential AMSI COM Server Hijacking","high","","registry_set","Detects changes to the AMSI come server registry key in order disable AMSI scanning functionalities. When AMSI attempts to starts its COM component, it will query its registered CLSID and return a non-existent COM server. This causes a load failure and prevents any scanning methods from being accessed, ultimately rendering AMSI useless","fbdc5117-68bf-93e5-9ab3-03ea072e0d36"
